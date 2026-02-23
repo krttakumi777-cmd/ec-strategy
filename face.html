@@ -1,0 +1,209 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Instagram, Play } from 'lucide-react';
+
+export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // スクロールに応じたヘッダーのスタイル変更
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#FAFAFA] text-neutral-900 font-sans antialiased selection:bg-neutral-200 selection:text-black">
+      
+      {/* ----------------- Header ----------------- */}
+      <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-white/90 backdrop-blur-md py-4 border-b border-neutral-100' : 'bg-transparent py-6'}`}>
+        <div className="max-w-5xl mx-auto px-6 flex justify-between items-center">
+          <div className="text-sm font-semibold tracking-wider flex items-center gap-2">
+            <Play size={16} className="fill-current" />
+            <span>VIDEO ARCHITECT</span>
+          </div>
+          <a 
+            href="#instagram" 
+            className="text-xs font-medium tracking-widest uppercase hover:text-neutral-500 transition-colors flex items-center gap-2"
+          >
+            <Instagram size={16} />
+            <span>Instagram</span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        {/* ----------------- Hero Section ----------------- */}
+        <section className="relative pt-48 pb-32 px-6 flex flex-col items-center justify-center min-h-[90vh]">
+          <div className="max-w-3xl w-full text-left md:text-center">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-light leading-[1.6] md:leading-[1.6] tracking-tight mb-12">
+              <span className="block mb-2 text-neutral-500 text-sm md:text-base tracking-widest uppercase font-medium">Concept</span>
+              ECブランドの魅力を、<br />
+              購入につながる<span className="font-medium border-b border-neutral-900 pb-1">動画構成</span>へ。
+            </h1>
+            
+            <p className="text-base md:text-lg text-neutral-600 leading-relaxed mb-16 md:mx-auto md:max-w-2xl text-left md:text-center font-light">
+              商品を「映像化」するのではなく、<br className="hidden md:block" />
+              売れる導線として設計します。
+            </p>
+
+            <ul className="flex flex-col gap-4 text-sm md:text-base text-neutral-700 bg-white p-8 md:p-10 border border-neutral-100 shadow-sm md:max-w-2xl md:mx-auto">
+              {[
+                "広告素材として使える短尺動画設計",
+                "SNS投稿に最適化された構成提案",
+                "撮影素材がなくてもAIを活用した構成設計が可能"
+              ].map((item, index) => (
+                <li key={index} className="flex items-start gap-4">
+                  <span className="text-neutral-300 mt-1 mt-0.5 select-none">0{index + 1}.</span>
+                  <span className="font-light tracking-wide">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ----------------- Approach Section ----------------- */}
+        <section className="py-32 px-6 bg-white border-y border-neutral-100">
+          <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-16 md:gap-24">
+            <div className="md:w-1/3">
+              <h2 className="text-sm tracking-widest uppercase font-medium text-neutral-400 mb-4">Approach</h2>
+              <p className="text-2xl font-light tracking-tight leading-snug">
+                動画制作ではなく、<br />
+                販売の一工程として。
+              </p>
+            </div>
+            <div className="md:w-2/3">
+              <p className="text-base text-neutral-600 leading-loose font-light mb-10">
+                多くの動画は「綺麗に作る」ことを目的にしています。<br />
+                しかしECにおいて真に重要なのは、映像の美しさよりもユーザーの行動を促す設計です。
+              </p>
+              
+              <div className="space-y-6">
+                <div className="pl-6 border-l border-neutral-200">
+                  <h3 className="text-sm font-medium mb-2 tracking-wide">スクロールを止めること</h3>
+                  <p className="text-sm text-neutral-500 font-light">タイムライン上で埋もれない、フックとなる冒頭の設計。</p>
+                </div>
+                <div className="pl-6 border-l border-neutral-200">
+                  <h3 className="text-sm font-medium mb-2 tracking-wide">3秒で価値を伝えること</h3>
+                  <p className="text-sm text-neutral-500 font-light">離脱される前に、商品が解決する悩みやベネフィットを提示。</p>
+                </div>
+                <div className="pl-6 border-l border-neutral-200">
+                  <h3 className="text-sm font-medium mb-2 tracking-wide">購入導線に自然につながること</h3>
+                  <p className="text-sm text-neutral-500 font-light">動画単体で完結させず、商品ページやカートへの意欲を高める構成。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ----------------- Background Section ----------------- */}
+        <section className="py-32 px-6 bg-[#FAFAFA]">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-sm tracking-widest uppercase font-medium text-neutral-400 mb-12">Background</h2>
+            <div className="bg-white p-12 md:p-16 border border-neutral-100 shadow-sm text-left md:text-center text-sm md:text-base text-neutral-600 leading-loose font-light space-y-6">
+              <p>
+                国内EC事業にて、複数ブランドの販売支援・運用改善を経験。
+              </p>
+              <p>
+                商品ページ改善、広告素材設計、販売導線設計に深く携わる中で、<br className="hidden md:block"/>
+                「動画の使い方」一つで、売上や顧客の理解度が大きく変わることを実感しました。
+              </p>
+              <p>
+                現在は、映像クリエイターとしてではなく、<br className="hidden md:block"/>
+                <span className="text-neutral-900 font-medium">「EC視点からの動画構成設計」</span>を専門とするパートナーとして活動しています。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ----------------- Case Study Section ----------------- */}
+        <section className="py-32 px-6 bg-white border-t border-neutral-100">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-sm tracking-widest uppercase font-medium text-neutral-400 mb-16 text-center">Case Study</h2>
+            
+            <div className="space-y-12">
+              {[
+                {
+                  brand: "スキンケアブランド",
+                  issue: "商品の強みが動画で伝わらず、雰囲気訴求に偏っていた。",
+                  design: "悩み提示 → 使用シーン → 効果 → 使用感 の順で再構成。",
+                  aim: "理解スピードの向上と、購入動機の明確化。"
+                },
+                {
+                  brand: "食品ブランド",
+                  issue: "「美味しそう」が直感的に伝わる瞬間が不足していた。",
+                  design: "調理音・湯気・食感のシズル演出を動画の冒頭に配置。",
+                  aim: "視覚＋聴覚で食欲を刺激し、直感的な興味を惹く構成へ。"
+                },
+                {
+                  brand: "ライフスタイル雑貨",
+                  issue: "具体的な使用シーンがユーザーに想像されづらい。",
+                  design: "生活導線の中で自然にアイテムが登場するストーリー型構成。",
+                  aim: "共感から入り、自然な使用イメージを経て購入の流れを作る。"
+                }
+              ].map((study, index) => (
+                <div key={index} className="group relative border border-neutral-100 p-8 md:p-10 hover:border-neutral-300 transition-colors bg-[#FAFAFA] hover:bg-white">
+                  <div className="absolute top-0 left-0 w-1 h-full bg-neutral-900 scale-y-0 origin-top group-hover:scale-y-100 transition-transform duration-300"></div>
+                  <h3 className="text-lg font-medium mb-6 flex items-center gap-3">
+                    <span className="text-xs text-neutral-400 font-mono">0{index + 1}</span>
+                    {study.brand}
+                  </h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div>
+                      <h4 className="text-xs tracking-wider text-neutral-400 mb-2 uppercase">課題</h4>
+                      <p className="text-sm text-neutral-700 font-light leading-relaxed">{study.issue}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-xs tracking-wider text-neutral-400 mb-2 uppercase">設計</h4>
+                      <p className="text-sm text-neutral-900 font-medium leading-relaxed">{study.design}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-xs tracking-wider text-neutral-400 mb-2 uppercase">狙い</h4>
+                      <p className="text-sm text-neutral-700 font-light leading-relaxed">{study.aim}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-16 text-center text-xs text-neutral-400 font-light">
+              ※各事例は実際の支援内容に基づいた仮想事例です
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      {/* ----------------- Footer / CTA ----------------- */}
+      <footer id="instagram" className="bg-neutral-900 text-white py-32 px-6 flex flex-col items-center text-center">
+        <div className="max-w-2xl w-full">
+          <h2 className="text-2xl md:text-3xl font-light mb-6 tracking-tight">
+            日々の考察や知見は<br className="md:hidden"/>Instagramで発信中
+          </h2>
+          <p className="text-neutral-400 text-sm md:text-base font-light mb-12 leading-relaxed">
+            動画構成のポイントや、ECの売上向上につながる<br className="hidden md:block"/>
+            小さな工夫について日々アウトプットしています。
+          </p>
+          
+          <a 
+            href="https://instagram.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 bg-white text-neutral-900 px-8 py-4 text-sm font-medium tracking-wide hover:bg-neutral-200 transition-colors group"
+          >
+            <Instagram size={18} />
+            <span>Instagramを見る</span>
+            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+        
+        <div className="mt-32 pt-8 border-t border-neutral-800 w-full text-center">
+          <p className="text-xs text-neutral-600 tracking-widest">© 2026 VIDEO ARCHITECT. All rights reserved.</p>
+        </div>
+      </footer>
+
+    </div>
+  );
+}
