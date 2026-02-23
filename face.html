@@ -1,201 +1,127 @@
-import React from 'react';
-import { Instagram, ArrowRight, PlaySquare } from 'lucide-react';
+<!DOCTYPE html>
 
-// 各セクションの余白やタイポグラフィを統一するためのベーススタイル
-export default function App() {
-  const instagramUrl = "https://www.instagram.com/you_movie_16?igsh=MTQ5NTl3ZDU0dDU5bA%3D%3D&utm_source=qr";
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Architecture</title>
 
-  return (
-    <div className="min-h-screen bg-[#fafafa] text-neutral-900 font-sans selection:bg-neutral-200">
-      
-      {/* --- Header --- */}
-      <header className="fixed top-0 w-full bg-[#fafafa]/80 backdrop-blur-md z-50 px-6 py-6 md:px-12">
-        <div className="max-w-5xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <PlaySquare className="w-5 h-5 text-neutral-800" strokeWidth={1.5} />
-            <span className="text-xs font-medium tracking-[0.2em] text-neutral-800 uppercase">
-              Video Architecture
-            </span>
-          </div>
-          <a 
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-neutral-900 transition-colors"
-            aria-label="Instagram"
-          >
-            <Instagram className="w-5 h-5" strokeWidth={1.5} />
-          </a>
-        </div>
-      </header>
+  <!-- Tailwind CDN（ビルド不要） -->
 
-      <main>
-        {/* --- First View (Concept) --- */}
-        <section className="pt-48 pb-24 px-6 md:px-12">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-light leading-[1.8] tracking-widest text-neutral-900 mb-12">
-              ECブランドの魅力を、<br />
-              購入につながる動画構成へ。
-            </h1>
-            
-            <p className="text-lg md:text-xl text-neutral-600 font-light leading-loose mb-16 tracking-wide">
-              商品を「映像化」するのではなく、<br className="hidden md:block" />
-              売れる導線として設計します。
-            </p>
-            
-            <ul className="space-y-5 text-neutral-600 font-light tracking-wide text-sm md:text-base">
-              <li className="flex items-center gap-4">
-                <span className="w-1.5 h-1.5 bg-neutral-800 rounded-full block opacity-70"></span>
-                広告素材として使える短尺動画設計
-              </li>
-              <li className="flex items-center gap-4">
-                <span className="w-1.5 h-1.5 bg-neutral-800 rounded-full block opacity-70"></span>
-                SNS投稿に最適化された構成提案
-              </li>
-              <li className="flex items-center gap-4">
-                <span className="w-1.5 h-1.5 bg-neutral-800 rounded-full block opacity-70"></span>
-                撮影素材がなくてもAIを活用した構成設計が可能
-              </li>
-            </ul>
-          </div>
-        </section>
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        {/* --- Approach --- */}
-        <section className="py-32 px-6 md:px-12 bg-white">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-xs font-medium tracking-[0.3em] uppercase text-neutral-400 mb-16">
-              01. Approach
-            </h2>
-            
-            <p className="text-lg md:text-xl font-light leading-loose text-neutral-800 mb-12 tracking-wide">
-              多くの動画は「綺麗に作る」ことを目的にしています。<br />
-              しかしECにおいて重要なのは、
-            </p>
-            
-            <div className="pl-6 md:pl-10 border-l border-neutral-200 mb-12 space-y-4 py-2">
-              <p className="font-light text-neutral-600 tracking-wide flex items-center gap-3">
-                <span className="text-neutral-300">—</span> スクロールを止めること
-              </p>
-              <p className="font-light text-neutral-600 tracking-wide flex items-center gap-3">
-                <span className="text-neutral-300">—</span> 3秒で価値を伝えること
-              </p>
-              <p className="font-light text-neutral-600 tracking-wide flex items-center gap-3">
-                <span className="text-neutral-300">—</span> 購入導線に自然につながること
-              </p>
-            </div>
-            
-            <p className="text-lg md:text-xl font-light leading-loose text-neutral-800 tracking-wide">
-              動画制作ではなく、<br />
-              EC販売の一工程として動画を設計しています。
-            </p>
-          </div>
-        </section>
+  <style>
+    body {
+      letter-spacing: 0.04em;
+    }
+  </style>
 
-        {/* --- Case Study --- */}
-        <section className="py-32 px-6 md:px-12 bg-[#fafafa]">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-xs font-medium tracking-[0.3em] uppercase text-neutral-400 mb-20">
-              02. Case Study
-            </h2>
-            
-            <div className="space-y-20">
-              {/* Case 1 */}
-              <div className="group">
-                <h3 className="text-lg md:text-xl font-medium text-neutral-800 mb-8 tracking-wide">
-                  事例①：スキンケアブランド
-                </h3>
-                <dl className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-x-6 gap-y-6 text-sm md:text-base font-light leading-relaxed tracking-wide">
-                  <dt className="text-neutral-400 font-medium">課題</dt>
-                  <dd className="text-neutral-700">商品の強みが動画で伝わらず、雰囲気訴求に偏っていた。</dd>
-                  
-                  <dt className="text-neutral-400 font-medium">設計</dt>
-                  <dd className="text-neutral-700">悩み提示 <ArrowRight className="inline w-3 h-3 mx-1 text-neutral-300" /> 使用シーン <ArrowRight className="inline w-3 h-3 mx-1 text-neutral-300" /> 効果 <ArrowRight className="inline w-3 h-3 mx-1 text-neutral-300" /> 使用感の順で再構成。</dd>
-                  
-                  <dt className="text-neutral-400 font-medium">狙い</dt>
-                  <dd className="text-neutral-800 bg-white p-4 rounded border border-neutral-100 mt-1 md:mt-0">理解スピード向上と購入動機の明確化。</dd>
-                </dl>
-              </div>
+</head>
 
-              {/* Case 2 */}
-              <div className="group">
-                <h3 className="text-lg md:text-xl font-medium text-neutral-800 mb-8 tracking-wide">
-                  事例②：食品ブランド
-                </h3>
-                <dl className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-x-6 gap-y-6 text-sm md:text-base font-light leading-relaxed tracking-wide">
-                  <dt className="text-neutral-400 font-medium">課題</dt>
-                  <dd className="text-neutral-700">「美味しそう」が伝わる瞬間が不足していた。</dd>
-                  
-                  <dt className="text-neutral-400 font-medium">設計</dt>
-                  <dd className="text-neutral-700">調理音・湯気・食感のシズル演出を冒頭に配置。</dd>
-                  
-                  <dt className="text-neutral-400 font-medium">狙い</dt>
-                  <dd className="text-neutral-800 bg-white p-4 rounded border border-neutral-100 mt-1 md:mt-0">視覚と聴覚で食欲を刺激する構成へ。</dd>
-                </dl>
-              </div>
+<body class="bg-[#fafafa] text-neutral-900 font-sans">
 
-              {/* Case 3 */}
-              <div className="group">
-                <h3 className="text-lg md:text-xl font-medium text-neutral-800 mb-8 tracking-wide">
-                  事例③：ライフスタイル雑貨
-                </h3>
-                <dl className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-x-6 gap-y-6 text-sm md:text-base font-light leading-relaxed tracking-wide">
-                  <dt className="text-neutral-400 font-medium">課題</dt>
-                  <dd className="text-neutral-700">商品単体では、実際の使用シーンが想像しづらかった。</dd>
-                  
-                  <dt className="text-neutral-400 font-medium">設計</dt>
-                  <dd className="text-neutral-700">生活導線の中で自然に登場させるストーリー型構成。</dd>
-                  
-                  <dt className="text-neutral-400 font-medium">狙い</dt>
-                  <dd className="text-neutral-800 bg-white p-4 rounded border border-neutral-100 mt-1 md:mt-0">共感 <ArrowRight className="inline w-3 h-3 mx-1 text-neutral-300" /> 使用イメージ <ArrowRight className="inline w-3 h-3 mx-1 text-neutral-300" /> 購入の流れを作る。</dd>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </section>
+<!-- Header -->
 
-        {/* --- Background --- */}
-        <section className="py-32 px-6 md:px-12 bg-white border-t border-neutral-100">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-xs font-medium tracking-[0.3em] uppercase text-neutral-400 mb-16">
-              03. Background
-            </h2>
-            
-            <p className="text-base md:text-lg font-light leading-[2.2] text-neutral-700 tracking-wide">
-              国内EC事業にて複数ブランドの販売支援・運用改善を経験。<br />
-              商品ページ改善、広告素材設計、販売導線設計に携わる中で、<br className="hidden md:block" />
-              動画の使い方次第で売上理解度が大きく変わることを実感。<br />
-              <br />
-              現在は、制作会社とは異なる「EC視点」からの<br className="hidden md:block" />
-              動画構成設計を専門に活動しています。
-            </p>
-          </div>
-        </section>
-      </main>
+<header class="fixed top-0 w-full bg-[#fafafa]/80 backdrop-blur-md z-50 px-6 py-6 md:px-12">
+  <div class="max-w-5xl mx-auto flex justify-between items-center">
+    <span class="text-xs tracking-[0.2em] uppercase">Video Architecture</span>
+    <a href="https://www.instagram.com/you_movie_16" target="_blank" class="text-neutral-500 hover:text-neutral-900">
+      Instagram
+    </a>
+  </div>
+</header>
 
-      {/* --- Footer / CTA --- */}
-      <footer id="instagram" className="py-32 px-6 md:px-12 bg-neutral-900 text-center">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-light text-white mb-8 tracking-widest leading-relaxed">
-            商品の魅力を、<br className="md:hidden" />伝わる形へ。
-          </h2>
-          
-          <p className="text-sm md:text-base text-neutral-400 font-light mb-16 leading-loose tracking-wide">
-            最新の事例や考え方の発信、<br />
-            構成設計のご相談はInstagramより承っております。
-          </p>
-          
-          <a 
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-10 py-5 bg-white text-neutral-900 rounded-full hover:bg-neutral-200 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-          >
-            <Instagram className="w-5 h-5" strokeWidth={1.5} />
-            <span className="text-sm font-medium tracking-[0.15em]">Instagramを見る</span>
-          </a>
-        </div>
-      </footer>
+<main>
 
-    </div>
-  );
-}
+<!-- First View -->
+
+<section class="pt-48 pb-24 px-6 md:px-12">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl md:text-5xl font-light leading-[1.8] mb-12">
+      ECブランドの魅力を、<br>
+      購入につながる動画構成へ。
+    </h1>
+
+```
+<p class="text-lg text-neutral-600 leading-loose mb-16">
+  商品を「映像化」するのではなく、<br>
+  売れる導線として設計します。
+</p>
+
+<ul class="space-y-4 text-neutral-600">
+  <li>・広告素材として使える短尺動画設計</li>
+  <li>・SNS投稿に最適化された構成提案</li>
+  <li>・撮影素材がなくてもAI活用が可能</li>
+</ul>
+```
+
+  </div>
+</section>
+
+<!-- Approach -->
+
+<section class="py-32 px-6 md:px-12 bg-white">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-xs tracking-[0.3em] text-neutral-400 mb-16 uppercase">Approach</h2>
+
+```
+<p class="text-lg leading-loose mb-12">
+  多くの動画は「綺麗に作る」ことを目的にしています。<br>
+  しかしECにおいて重要なのは、
+</p>
+
+<div class="pl-6 border-l border-neutral-200 space-y-4 mb-12">
+  <p>スクロールを止めること</p>
+  <p>3秒で価値を伝えること</p>
+  <p>購入導線に自然につながること</p>
+</div>
+
+<p class="text-lg leading-loose">
+  動画制作ではなく、EC販売の一工程として動画を設計しています。
+</p>
+```
+
+  </div>
+</section>
+
+<!-- Case -->
+
+<section class="py-32 px-6 md:px-12">
+  <div class="max-w-4xl mx-auto space-y-20">
+
+```
+<div>
+  <h3 class="text-xl mb-6">事例①：スキンケアブランド</h3>
+  <p class="text-neutral-600">悩み提示 → 使用シーン → 効果 → 使用感の順に再構成。</p>
+</div>
+
+<div>
+  <h3 class="text-xl mb-6">事例②：食品ブランド</h3>
+  <p class="text-neutral-600">シズル演出を冒頭配置し「美味しそう」を瞬時に伝達。</p>
+</div>
+
+<div>
+  <h3 class="text-xl mb-6">事例③：ライフスタイル雑貨</h3>
+  <p class="text-neutral-600">生活導線の中で登場させ、使用イメージを自然に想起。</p>
+</div>
+```
+
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+
+<footer class="py-24 bg-neutral-900 text-center text-white">
+  <p class="mb-6">構成設計のご相談はInstagramより承っております。</p>
+
+<a href="https://www.instagram.com/you_movie_16"
+  target="_blank"
+  class="inline-block px-8 py-4 bg-white text-neutral-900 rounded-full">
+Instagramを見る </a>
+
+</footer>
+
+</body>
+</html>
